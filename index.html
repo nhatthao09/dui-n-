@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dành riêng cho em 💗</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(180deg,#fff4f8,#ffeaf3);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+h1{
+  padding:30px 15px 5px;
+  font-size:20px;
+  color:#d63384;
+  font-weight:600;
+}
+
+/* GRID */
+.container{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+  padding:25px;
+  max-width:1100px;
+  margin:auto;
+}
+
+@media(max-width:900px){
+  .container{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+/* CARD */
+.card{
+  perspective:1500px;
+  cursor:pointer;
+}
+
+.inner{
+  position:relative;
+  width:100%;
+  height:330px;
+  transition:transform 0.8s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d;
+}
+
+.card.open .inner{
+  transform:rotateY(180deg);
+}
+
+.front,.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:26px;
+  overflow:hidden;
+  backface-visibility:hidden;
+  box-shadow:0 20px 45px rgba(255,105,180,0.18);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+}
+
+/* FRONT */
+.front{
+  background:linear-gradient(145deg,#ffd6e8,#ffc1dc);
+  color:#c2185b;
+  font-weight:600;
+  font-size:15px;
+  letter-spacing:0.5px;
+}
+
+/* BACK */
+.back{
+  background:white;
+  transform:rotateY(180deg);
+}
+
+/* ẢNH FIX KHÔNG BỰ */
+.back img{
+  width:100%;
+  height:65%;
+  object-fit:cover;
+  border-radius:22px;
+  margin-bottom:14px;
+  box-shadow:0 12px 30px rgba(255,105,180,0.25);
+  transition:0.5s ease;
+}
+
+.card.open img{
+  transform:scale(1.04);
+}
+
+/* TEXT */
+.message{
+  font-size:14px;
+  line-height:1.6;
+  color:#c2185b;
+  text-align:center;
+  min-height:60px;
+}
+
+/* HEART FALL */
+.heart{
+  position:fixed;
+  top:-20px;
+  animation:fall linear infinite;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Valentine này chị giữ riêng cho em.</h1>
+
+<div class="container" id="cards"></div>
+
+<audio id="music" loop>
+<source src="nhacnen.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const titles=[
+"Điều chị nhận ra",
+"Sự tự nguyện",
+"Sự chắc chắn",
+"Điều em mang lại",
+"Cách chị thương em",
+"Một chút dịu dàng",
+"Điều không cần thay đổi",
+"Lý do chị ở lại"
+];
+
+const messages=[
+"Chị từng nghĩ mình đủ mạnh để không cần ai. Nhưng khi có em, chị mới hiểu mình cũng cần được dịu lại.",
+"Không phải chị yêu vì cảm xúc thoáng qua. Chị yêu vì trong tất cả những người có thể bước vào đời mình, chị vẫn muốn là em.",
+"Chị không yêu theo cảm xúc thoáng qua. Chị yêu bằng sự lựa chọn mỗi ngày.",
+"Ở cạnh em, chị chỉ muốn sống tốt hơn một chút, vì em xứng đáng với điều tử tế.",
+"Chị không ồn ào khi thương ai. Nhưng nếu đã thương, chị sẽ không rời đi dễ dàng.",
+"Mỗi lần em yếu lòng, chị lại muốn đứng gần thêm một chút.",
+"Em không phải điều tạm thời. Em là kiểu người khiến chị muốn nghiêm túc.",
+"Nếu một ngày em chùn bước, hãy nhớ có một người luôn nhìn em như một điều rất đáng tự hào."
+];
+
+const container=document.getElementById("cards");
+
+for(let i=0;i<8;i++){
+container.innerHTML+=`
+<div class="card" onclick="openCard(this,${i})">
+<div class="inner">
+<div class="front">${titles[i]}</div>
+<div class="back">
+<img src="em${i+1}.jpg">
+<div class="message" id="msg${i}"></div>
+</div>
+</div>
+</div>`;
+}
+
+function openCard(card,index){
+card.classList.toggle("open");
+let text=messages[index];
+let target=document.getElementById("msg"+index);
+target.innerHTML="";
+let i=0;
+function typing(){
+if(i<text.length){
+target.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,20);
+}
+}
+typing();
+}
+
+/* MUSIC iPhone FIX */
+let music=document.getElementById("music");
+let played=false;
+document.body.addEventListener("click",function(){
+if(!played){
+music.play();
+played=true;
+}
+});
+
+/* HEART */
+function createHeart(){
+const hearts=["💗","💖","💘"];
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerText=hearts[Math.floor(Math.random()*3)];
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+heart.style.fontSize=(18+Math.random()*15)+"px";
+document.body.appendChild(heart);
+}
+for(let i=0;i<18;i++){createHeart();}
+</script>
+
+</body>
+</html>
